@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+</head>
+<body>
+<h2>Register</h2>
+<form th:action="@{/register}" method="post" th:object="${user}">
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required><br>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required><br>
+
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" required><br>
+
+    <label>Monthly Income:</label>
+    <input type="number" th:field="*{monthlyIncome}" step="0.01"><br>
+
+    <button type="submit">Register</button>
+    <div th:if="${error}" style="color: red; font-weight: bold; margin-top: 10px;">
+    <p th:text="${error}"></p>
+</div>
+
+</form>
+
+<p>Already have an account? <a th:href="@{/login}">Login</a></p>
+</body>
+</html>
+
